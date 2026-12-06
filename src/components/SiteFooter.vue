@@ -177,19 +177,19 @@ function handleNewsletter() {
             <li class="flex items-start gap-2">
               <Check class="w-4 h-4 text-[#00BDE0] shrink-0 mt-0.5" />
               <RouterLink to="/destinations?tab=work" class="hover:text-[#00BDE0] transition">
-                International Work Permits (12+ Countries)
+                International Work Permits (40 Countries)
               </RouterLink>
             </li>
             <li class="flex items-start gap-2">
               <Check class="w-4 h-4 text-[#FFB800] shrink-0 mt-0.5" />
               <RouterLink to="/destinations?tab=study" class="hover:text-[#00BDE0] transition">
-                Study Visas &amp; University Admissions
+                Study Visas &amp; University Admissions (33 Countries)
               </RouterLink>
             </li>
             <li class="flex items-start gap-2">
               <Check class="w-4 h-4 text-[#00BDE0] shrink-0 mt-0.5" />
               <RouterLink to="/destinations?tab=visit" class="hover:text-[#00BDE0] transition">
-                Tourist, Business &amp; Family Visit Visas
+                Tourist, Business &amp; Family Visit Visas (39 Countries)
               </RouterLink>
             </li>
             <li class="flex items-start gap-2">

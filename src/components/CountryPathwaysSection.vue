@@ -18,6 +18,7 @@ const props = defineProps({
 
 const { openModal } = useConsultationModal()
 const activeTab = ref(props.initialTab)
+const selectedRegion = ref('All')
 const searchQuery = ref('')
 
 watch(
@@ -25,9 +26,14 @@ watch(
   (val) => {
     if (val && visaCategories[val]) {
       activeTab.value = val
+      selectedRegion.value = 'All'
     }
   }
 )
+
+watch(activeTab, () => {
+  selectedRegion.value = 'All'
+})
 
 const tabs = [
   { id: 'work', label: 'Work Permit', count: visaCategories.work.countries.length, icon: Briefcase },
@@ -37,16 +43,24 @@ const tabs = [
 
 const currentCategory = computed(() => visaCategories[activeTab.value] || visaCategories.work)
 
+const availableRegions = computed(() => {
+  const regions = new Set(currentCategory.value.countries.map((c) => c.region))
+  return ['All', ...Array.from(regions)]
+})
+
 const filteredCountries = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
-  if (!q) return currentCategory.value.countries
-  return currentCategory.value.countries.filter(
-    (c) =>
+  return currentCategory.value.countries.filter((c) => {
+    const matchesRegion = selectedRegion.value === 'All' || c.region === selectedRegion.value
+    if (!matchesRegion) return false
+    if (!q) return true
+    return (
       c.name.toLowerCase().includes(q) ||
       c.region.toLowerCase().includes(q) ||
       c.highlight.toLowerCase().includes(q) ||
       c.code.toLowerCase().includes(q)
-  )
+    )
+  })
 })
 
 const serviceValueMap = {
@@ -96,7 +110,7 @@ function onImgError(e) {
       </div>
 
       <!-- Filter Pill Tabs + Optional Search -->
-      <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-10">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
         <div
           class="inline-flex flex-wrap items-center justify-center gap-2 bg-white p-2 rounded-full shadow-card border border-[#CCF2F9]"
         >
@@ -134,6 +148,24 @@ function onImgError(e) {
             class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#CCF2F9] text-sm text-[#0A3366] shadow-sm focus:outline-none focus:border-[#00BDE0]"
           />
         </div>
+      </div>
+
+      <!-- Region Sub-Filter Pills (Europe, North America, Oceania, Middle East, Asia) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <button
+          v-for="region in availableRegions"
+          :key="region"
+          type="button"
+          @click="selectedRegion = region"
+          :class="[
+            'px-4 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer',
+            selectedRegion === region
+              ? 'bg-[#0A3366] text-white border-[#0A3366] shadow-xs'
+              : 'bg-white text-[#0A3366] border-[#CCF2F9] hover:border-[#00BDE0]'
+          ]"
+        >
+          {{ region === 'All' ? 'All Regions' : region }}
+        </button>
       </div>
 
       <!-- Country Cards Grid with Country Landmark Pictures -->
