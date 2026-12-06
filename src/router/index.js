@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { usePageLoader } from '@/composables/usePageLoader'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
 import ServicesView from '@/views/ServicesView.vue'
@@ -67,10 +68,24 @@ const router = createRouter({
   }
 })
 
+const { startLoading, finishLoading } = usePageLoader()
+
+router.beforeEach((to, from, next) => {
+  if (to.path !== from.path) {
+    startLoading()
+  }
+  next()
+})
+
 router.afterEach((to) => {
   if (to.meta?.title) {
     document.title = to.meta.title
   }
+  finishLoading(480)
+})
+
+router.onError(() => {
+  finishLoading(0)
 })
 
 export default router
