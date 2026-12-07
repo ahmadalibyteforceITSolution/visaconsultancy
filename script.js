@@ -61,16 +61,27 @@ const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const mobileDrawer = document.getElementById("mobileDrawer");
 
 if (mobileMenuBtn && mobileDrawer) {
+  const menuIcon = mobileMenuBtn.querySelector(".icon-menu");
+  const closeIcon = mobileMenuBtn.querySelector(".icon-close");
+
+  const setDrawerState = (open) => {
+    mobileDrawer.classList.toggle("hidden", !open);
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    if (menuIcon) menuIcon.classList.toggle("hidden", open);
+    if (closeIcon) closeIcon.classList.toggle("hidden", !open);
+  };
+
   mobileMenuBtn.addEventListener("click", () => {
-    const isOpen = !mobileDrawer.classList.toggle("hidden");
-    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    const willOpen = mobileDrawer.classList.contains("hidden");
+    setDrawerState(willOpen);
   });
 
   mobileDrawer.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileDrawer.classList.add("hidden");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", () => setDrawerState(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawerState(false);
   });
 }
 
