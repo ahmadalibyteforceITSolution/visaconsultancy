@@ -114,21 +114,24 @@ const countryPanelData = {
     heading: "Canada Employment & Visa Processing",
     desc: "Employer-supported Canadian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     salary: "CAD $3,000 / mo",
-    commission: "CAD $950",
+    embassyFee: "$450",
+    selectionFee: "$500",
   },
   Italy: {
     tag: "ITALY WORK VISA",
     heading: "Italy Employment & Visa Processing",
     desc: "Structured Italian seasonal & skilled work visa filing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     salary: "EUR €3,000 / mo",
-    commission: "EUR €950",
+    embassyFee: "$450",
+    selectionFee: "$500",
   },
   "Saudi Arabia": {
     tag: "SAUDI ARABIA WORK VISA",
     heading: "Saudi Arabia Employment & Visa Processing",
     desc: "Fast-track Gulf work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     salary: "SAR 2,500 / mo",
-    commission: "SAR 950",
+    embassyFee: "$450",
+    selectionFee: "$500",
   },
 };
 
@@ -141,8 +144,8 @@ const panelCountryTag = document.getElementById("panelCountryTag");
 const panelCountryHeading = document.getElementById("panelCountryHeading");
 const panelCountryDesc = document.getElementById("panelCountryDesc");
 const panelSalary = document.getElementById("panelSalary");
-const panelCommission = document.getElementById("panelCommission");
-const stepCommissionTitle = document.getElementById("stepCommissionTitle");
+const panelEmbassyFee = document.getElementById("panelEmbassyFee");
+const panelSelectionFee = document.getElementById("panelSelectionFee");
 const formCountryBanner = document.getElementById("formCountryBanner");
 
 function syncActiveCountry(countryName) {
@@ -170,10 +173,10 @@ function syncActiveCountry(countryName) {
   if (panelCountryHeading) panelCountryHeading.textContent = info.heading;
   if (panelCountryDesc) panelCountryDesc.textContent = info.desc;
   if (panelSalary) panelSalary.textContent = info.salary;
-  if (panelCommission) panelCommission.textContent = info.commission;
-  if (stepCommissionTitle) stepCommissionTitle.textContent = `Visa Processing (${info.commission})`;
+  if (panelEmbassyFee) panelEmbassyFee.textContent = info.embassyFee;
+  if (panelSelectionFee) panelSelectionFee.textContent = info.selectionFee;
   if (formCountryBanner) {
-    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Commission / Processing: <strong>${info.commission}</strong>`;
+    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee (With Docs): <strong>${info.embassyFee}</strong> &bull; Selection Fee (Embassy Filing): <strong>${info.selectionFee}</strong>`;
   }
   countrySelect.value = countryName;
 }
