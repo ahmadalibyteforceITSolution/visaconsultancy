@@ -28,7 +28,7 @@ const showcaseData = {
   },
 };
 
-let activeShowcaseKey = "saudi";
+let activeShowcaseKey = "canada";
 
 const tabButtons = document.querySelectorAll(".tab-btn");
 const showcaseImg = document.getElementById("showcaseImg");
