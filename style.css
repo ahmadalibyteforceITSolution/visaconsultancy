@@ -358,23 +358,77 @@ h4 {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 54px 0 64px;
+  padding: 54px 0 72px;
   background: var(--bg-soft);
 }
 
-.hero-bg {
+.hero-bg-slider {
   position: absolute;
   inset: 0;
-  background: url("images/hero-bg.jpg") center / cover no-repeat;
-  opacity: 0.12;
+  overflow: hidden;
   pointer-events: none;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: translateX(5%) scale(1.04);
+  transition: opacity 0.9s ease, transform 1.1s ease;
+  will-change: opacity, transform;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.hero-slide.leaving {
+  opacity: 0;
+  transform: translateX(-5%) scale(1.02);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(250, 252, 250, 0.97) 0%, rgba(242, 247, 244, 0.92) 55%, rgba(232, 241, 236, 0.86) 100%);
+  z-index: 1;
+  background: linear-gradient(
+    95deg,
+    rgba(250, 252, 250, 0.88) 0%,
+    rgba(242, 247, 244, 0.72) 52%,
+    rgba(232, 241, 236, 0.42) 100%
+  );
   pointer-events: none;
+}
+
+.hero-slide-dots {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.hero-slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--green);
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.hero-slide-dot.active {
+  width: 28px;
+  background: var(--green);
 }
 
 .hero-grid {
@@ -613,9 +667,9 @@ h4 {
 /* Country Tabs & Processing Panel */
 .country-tabs-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 10px;
-  max-width: 660px;
+  max-width: 240px;
   margin: 0 auto 22px;
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -784,7 +838,8 @@ h4 {
 
 .form-country-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
+  max-width: 220px;
   gap: 8px;
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -1547,5 +1602,81 @@ h4 {
 
   .topbar-inner {
     justify-content: center;
+  }
+}
+
+/* Canada Workplace Photo Gallery */
+.workplace-gallery {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.workplace-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workplace-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.workplace-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-tint);
+}
+
+.workplace-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.workplace-card:hover .workplace-img-wrap img {
+  transform: scale(1.04);
+}
+
+.workplace-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(20, 69, 47, 0.92);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.workplace-body {
+  padding: 16px;
+}
+
+.workplace-body h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.workplace-body p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .workplace-gallery {
+    grid-template-columns: 1fr;
   }
 }

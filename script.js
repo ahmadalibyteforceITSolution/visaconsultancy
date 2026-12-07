@@ -16,29 +16,32 @@ const ALLOWED_EXTENSIONS = [
 ];
 
 const showcaseData = {
-  saudi: {
-    image: "images/SA.jpg",
-    badge: "Now Hiring",
-    label: "SAUDI ARABIA",
-    title: "Work Visa Opportunities in Saudi Arabia",
-    sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    countryValue: "Saudi Arabia",
-  },
   canada: {
     image: "images/CA.jpg",
-    badge: "Now Hiring",
+    badge: "Now Recruiting",
     label: "CANADA",
     title: "Work Visa Opportunities in Canada",
     sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     countryValue: "Canada",
+    jobValue: "",
   },
-  italy: {
-    image: "images/IT.jpg",
-    badge: "Now Hiring",
-    label: "ITALY",
-    title: "Work Visa Opportunities in Italy",
-    sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    countryValue: "Italy",
+  packing: {
+    image: "images/canada-packing.jpg",
+    badge: "High Demand",
+    label: "CANADA • FOOD PACKING",
+    title: "Food Packing & Warehouse Staff",
+    sub: "Modern packaging lines, sorting & logistics • CAD $3,000 / mo + Free Air Ticket.",
+    countryValue: "Canada",
+    jobValue: "Food Packing",
+  },
+  labour: {
+    image: "images/canada-labour.jpg",
+    badge: "Urgent Hiring",
+    label: "CANADA • SKILLED LABOUR",
+    title: "Skilled & General Labour in Canada",
+    sub: "Drivers, Painters, Plumbers, Operators, Security Guards & Agriculture roles.",
+    countryValue: "Canada",
+    jobValue: "Operator",
   },
 };
 
@@ -103,7 +106,54 @@ if (mobileMenuBtn && mobileDrawer) {
   });
 }
 
-// Hero Country Showcase Tabs (Saudi Arabia, Canada, Italy)
+// Hero Background Image Slideshow
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroSlideDots = document.querySelectorAll(".hero-slide-dot");
+
+if (heroSlides.length > 1) {
+  let currentSlide = 0;
+  let slideTimer = null;
+
+  const goToSlide = (nextIdx) => {
+    if (nextIdx === currentSlide) return;
+    const prevSlide = heroSlides[currentSlide];
+    const nextSlide = heroSlides[nextIdx];
+
+    prevSlide.classList.remove("active");
+    prevSlide.classList.add("leaving");
+    setTimeout(() => prevSlide.classList.remove("leaving"), 1100);
+
+    nextSlide.classList.add("active");
+    currentSlide = nextIdx;
+
+    heroSlideDots.forEach((dot, idx) => {
+      const isActive = idx === currentSlide;
+      dot.classList.toggle("active", isActive);
+      dot.setAttribute("aria-selected", String(isActive));
+    });
+  };
+
+  const startSlider = () => {
+    clearInterval(slideTimer);
+    slideTimer = setInterval(() => {
+      goToSlide((currentSlide + 1) % heroSlides.length);
+    }, 4500);
+  };
+
+  heroSlideDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.slide);
+      if (!Number.isNaN(idx)) {
+        goToSlide(idx);
+        startSlider();
+      }
+    });
+  });
+
+  startSlider();
+}
+
+// Hero Country Showcase (Canada)
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.dataset.tab;
@@ -132,22 +182,6 @@ const countryPanelData = {
     heading: "Canada Employment & Visa Processing",
     desc: "Employer-supported Canadian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     salary: "CAD $3,000 / mo",
-    embassyFee: "$450",
-    selectionFee: "$500",
-  },
-  Italy: {
-    tag: "ITALY WORK VISA",
-    heading: "Italy Employment & Visa Processing",
-    desc: "Structured Italian seasonal & skilled work visa filing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "EUR €3,000 / mo",
-    embassyFee: "$450",
-    selectionFee: "$500",
-  },
-  "Saudi Arabia": {
-    tag: "SAUDI ARABIA WORK VISA",
-    heading: "Saudi Arabia Employment & Visa Processing",
-    desc: "Fast-track Gulf work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "SAR 2,500 / mo",
     embassyFee: "$450",
     selectionFee: "$500",
   },
@@ -212,7 +246,11 @@ countrySelect.addEventListener("change", () => {
 });
 
 showcaseUploadBtn.addEventListener("click", () => {
-  syncActiveCountry(showcaseData[activeShowcaseKey].countryValue);
+  const current = showcaseData[activeShowcaseKey] || showcaseData.canada;
+  syncActiveCountry(current.countryValue);
+  if (current.jobValue) {
+    jobCategorySelect.value = current.jobValue;
+  }
   document.getElementById("upload").scrollIntoView({ behavior: "smooth" });
 });
 
