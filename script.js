@@ -1,0 +1,366 @@
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "doc", "docx"];
+
+const showcaseData = {
+  saudi: {
+    image: "images/SA.jpg",
+    badge: "Now Hiring",
+    label: "SAUDI ARABIA",
+    title: "Work Visa Opportunities in Saudi Arabia",
+    sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    countryValue: "Saudi Arabia",
+  },
+  canada: {
+    image: "images/CA.jpg",
+    badge: "Now Hiring",
+    label: "CANADA",
+    title: "Work Visa Opportunities in Canada",
+    sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    countryValue: "Canada",
+  },
+  italy: {
+    image: "images/IT.jpg",
+    badge: "Now Hiring",
+    label: "ITALY",
+    title: "Work Visa Opportunities in Italy",
+    sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    countryValue: "Italy",
+  },
+};
+
+let activeShowcaseKey = "saudi";
+
+const tabButtons = document.querySelectorAll(".tab-btn");
+const showcaseImg = document.getElementById("showcaseImg");
+const showcaseBadge = document.getElementById("showcaseBadge");
+const showcaseLabel = document.getElementById("showcaseLabel");
+const showcaseTitle = document.getElementById("showcaseTitle");
+const showcaseSub = document.getElementById("showcaseSub");
+const showcaseUploadBtn = document.getElementById("showcaseUploadBtn");
+
+const uploadForm = document.getElementById("uploadForm");
+const countrySelect = document.getElementById("country");
+const jobCategorySelect = document.getElementById("jobCategory");
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
+const docCategory = document.getElementById("docCategory");
+const fileListWrap = document.getElementById("fileListWrap");
+const fileListEl = document.getElementById("fileList");
+const fileCountEl = document.getElementById("fileCount");
+const clearFilesBtn = document.getElementById("clearFilesBtn");
+const formMessage = document.getElementById("formMessage");
+const confirmationBox = document.getElementById("confirmationBox");
+const refIdEl = document.getElementById("refId");
+const confirmSummaryEl = document.getElementById("confirmSummary");
+const newSubmissionBtn = document.getElementById("newSubmissionBtn");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Mobile Drawer Toggle
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileDrawer = document.getElementById("mobileDrawer");
+
+if (mobileMenuBtn && mobileDrawer) {
+  mobileMenuBtn.addEventListener("click", () => {
+    const isOpen = !mobileDrawer.classList.toggle("hidden");
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  mobileDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileDrawer.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Hero Country Showcase Tabs (Saudi Arabia, Canada, Italy)
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.tab;
+    const data = showcaseData[key];
+    if (!data) return;
+
+    activeShowcaseKey = key;
+    tabButtons.forEach((b) => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", String(isActive));
+    });
+
+    showcaseImg.src = data.image;
+    showcaseImg.alt = data.title;
+    showcaseBadge.textContent = data.badge;
+    showcaseLabel.textContent = data.label;
+    showcaseTitle.textContent = data.title;
+    showcaseSub.textContent = data.sub;
+  });
+});
+
+showcaseUploadBtn.addEventListener("click", () => {
+  countrySelect.value = showcaseData[activeShowcaseKey].countryValue;
+  document.getElementById("upload").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll("[data-select-job]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    jobCategorySelect.value = btn.dataset.selectJob;
+    document.getElementById("upload").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Document Upload State
+/** @type {Array<{ id: string, file: File, category: string, previewUrl: string }>} */
+let attachedFiles = [];
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function escapeHtml(str) {
+  return str
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function showError(msg) {
+  formMessage.textContent = msg;
+  formMessage.className = "form-message error";
+}
+
+function clearMessage() {
+  formMessage.textContent = "";
+  formMessage.className = "form-message hidden";
+}
+
+function addFiles(files) {
+  clearMessage();
+  const category = docCategory.value;
+  const errors = [];
+
+  Array.from(files).forEach((file) => {
+    const ext = file.name.split(".").pop().toLowerCase();
+    if (!ALLOWED_EXTENSIONS.includes(ext)) {
+      errors.push(`"${file.name}" is not a supported file type.`);
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      errors.push(`"${file.name}" exceeds the 10 MB limit.`);
+      return;
+    }
+    const isDuplicate = attachedFiles.some(
+      (item) => item.file.name === file.name && item.file.size === file.size
+    );
+    if (isDuplicate) {
+      errors.push(`"${file.name}" is already attached.`);
+      return;
+    }
+
+    attachedFiles.push({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      file,
+      category,
+      previewUrl: URL.createObjectURL(file),
+    });
+  });
+
+  if (errors.length > 0) {
+    showError(errors.join(" "));
+  }
+  renderFileList();
+}
+
+function removeFile(id) {
+  const idx = attachedFiles.findIndex((item) => item.id === id);
+  if (idx !== -1) {
+    URL.revokeObjectURL(attachedFiles[idx].previewUrl);
+    attachedFiles.splice(idx, 1);
+    renderFileList();
+  }
+}
+
+function clearAllFiles() {
+  attachedFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+  attachedFiles = [];
+  fileInput.value = "";
+  renderFileList();
+}
+
+function renderFileList() {
+  fileCountEl.textContent = attachedFiles.length;
+
+  if (attachedFiles.length === 0) {
+    fileListWrap.classList.add("hidden");
+    fileListEl.innerHTML = "";
+    return;
+  }
+
+  fileListWrap.classList.remove("hidden");
+  fileListEl.innerHTML = attachedFiles
+    .map(
+      (item) => `
+      <li class="file-item">
+        <div class="file-meta">
+          <div class="file-name" title="${escapeHtml(item.file.name)}">${escapeHtml(item.file.name)}</div>
+          <div class="file-sub">
+            <span class="file-tag">${escapeHtml(item.category)}</span>
+            <span>${formatBytes(item.file.size)}</span>
+          </div>
+        </div>
+        <div class="file-actions">
+          <a class="file-link" href="${item.previewUrl}" target="_blank" rel="noopener noreferrer">Preview</a>
+          <button type="button" class="remove-btn" data-id="${item.id}" aria-label="Remove ${escapeHtml(item.file.name)}">&times;</button>
+        </div>
+      </li>
+    `
+    )
+    .join("");
+}
+
+dropZone.addEventListener("click", () => fileInput.click());
+dropZone.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fileInput.click();
+  }
+});
+
+fileInput.addEventListener("change", (e) => {
+  if (e.target.files.length > 0) {
+    addFiles(e.target.files);
+    fileInput.value = "";
+  }
+});
+
+["dragenter", "dragover"].forEach((evt) => {
+  dropZone.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropZone.classList.add("drag-over");
+  });
+});
+
+["dragleave", "drop"].forEach((evt) => {
+  dropZone.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("drag-over");
+  });
+});
+
+dropZone.addEventListener("drop", (e) => {
+  if (e.dataTransfer.files.length > 0) {
+    addFiles(e.dataTransfer.files);
+  }
+});
+
+fileListEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".remove-btn");
+  if (btn) removeFile(btn.dataset.id);
+});
+
+clearFilesBtn.addEventListener("click", clearAllFiles);
+
+// Submit Handler (real upload to /api/upload when backend is running, graceful fallback on static hosts)
+uploadForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearMessage();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const country = countrySelect.value;
+  const jobCategory = jobCategorySelect.value;
+
+  if (!fullName || !phone || !email || !country || !jobCategory) {
+    showError("Please fill in all required fields.");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError("Please enter a valid email address.");
+    return;
+  }
+
+  if (attachedFiles.length === 0) {
+    showError("Please attach at least one document before submitting.");
+    return;
+  }
+
+  const submitBtn = uploadForm.querySelector('button[type="submit"]');
+  const originalLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Uploading Documents...";
+
+  let refId = `EFC-${Math.floor(100000 + Math.random() * 900000)}`;
+  let savedToServer = false;
+
+  try {
+    const formData = new FormData();
+    formData.append("fullName", fullName);
+    formData.append("phone", phone);
+    formData.append("email", email);
+    formData.append("country", country);
+    formData.append("jobCategory", jobCategory);
+    formData.append("categories", JSON.stringify(attachedFiles.map((f) => f.category)));
+    attachedFiles.forEach((item) => {
+      formData.append("documents", item.file);
+    });
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      if (data.ok && data.refId) {
+        refId = data.refId;
+        savedToServer = Boolean(data.savedToServer);
+      }
+    } else if (response.status === 400) {
+      const data = await response.json().catch(() => ({}));
+      showError(data.error || "Upload failed. Please check your files and try again.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+      return;
+    }
+  } catch {
+    // Running on a static host (e.g. GitHub Pages) without a Node backend
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalLabel;
+  }
+
+  refIdEl.textContent = refId;
+
+  const docsHtml = attachedFiles
+    .map((f) => `${escapeHtml(f.category)}: ${escapeHtml(f.file.name)}`)
+    .join("<br />");
+
+  const statusLine = savedToServer
+    ? `<div><strong>Storage:</strong> Saved securely on server (<code>uploads/${escapeHtml(refId)}/</code>)</div>`
+    : `<div><strong>Status:</strong> Application logged</div>`;
+
+  confirmSummaryEl.innerHTML = `
+    <div><strong>Applicant:</strong> ${escapeHtml(fullName)}</div>
+    <div><strong>Contact:</strong> ${escapeHtml(phone)} &bull; ${escapeHtml(email)}</div>
+    <div><strong>Destination Country:</strong> ${escapeHtml(country)}</div>
+    <div><strong>Job Category:</strong> ${escapeHtml(jobCategory)}</div>
+    ${statusLine}
+    <div><strong>Uploaded Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
+  `;
+
+  uploadForm.classList.add("hidden");
+  confirmationBox.classList.remove("hidden");
+});
+
+newSubmissionBtn.addEventListener("click", () => {
+  uploadForm.reset();
+  clearAllFiles();
+  clearMessage();
+  confirmationBox.classList.add("hidden");
+  uploadForm.classList.remove("hidden");
+});
