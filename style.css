@@ -619,6 +619,14 @@ h4 {
   box-shadow: var(--shadow-hover);
 }
 
+.job-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .job-icon {
   width: 44px;
   height: 44px;
@@ -628,7 +636,17 @@ h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
+}
+
+.salary-badge {
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  border: 1px solid var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .job-card h3 {
