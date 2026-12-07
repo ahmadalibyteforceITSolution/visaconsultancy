@@ -1,5 +1,19 @@
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-const ALLOWED_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "doc", "docx"];
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
+const ALLOWED_EXTENSIONS = [
+  "pdf",
+  "zip",
+  "rar",
+  "7z",
+  "jpg",
+  "jpeg",
+  "png",
+  "webp",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "txt",
+];
 
 const showcaseData = {
   saudi: {
@@ -180,7 +194,7 @@ function syncActiveCountry(countryName) {
   if (panelEmbassyFee) panelEmbassyFee.textContent = info.embassyFee;
   if (panelSelectionFee) panelSelectionFee.textContent = info.selectionFee;
   if (formCountryBanner) {
-    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee (With Docs): <strong>${info.embassyFee}</strong> &bull; Selection Fee (After Selection): <strong>${info.selectionFee}</strong>`;
+    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee: <strong>${info.embassyFee}</strong> + Selection Fee: <strong>${info.selectionFee}</strong> = <strong>Total $950</strong>`;
   }
   countrySelect.value = countryName;
 }
@@ -250,7 +264,7 @@ function addFiles(files) {
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      errors.push(`"${file.name}" exceeds the 10 MB limit.`);
+      errors.push(`"${file.name}" exceeds the 25 MB limit.`);
       return;
     }
     const isDuplicate = attachedFiles.some(
@@ -455,7 +469,7 @@ uploadForm.addEventListener("submit", async (e) => {
     <div><strong>Contact:</strong> ${escapeHtml(phone)} &bull; ${escapeHtml(email)}</div>
     <div><strong>Destination Country:</strong> ${escapeHtml(country)} (${escapeHtml(info.salary)})</div>
     <div><strong>Job Category:</strong> ${escapeHtml(jobCategory)}</div>
-    <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) &bull; Selection Fee ${escapeHtml(info.selectionFee)} (after selection)</div>
+    <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) + Selection Fee ${escapeHtml(info.selectionFee)} (after selection) = <strong>Total $950</strong></div>
     ${statusLine}
     <div><strong>Attached Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
   `;
@@ -472,7 +486,7 @@ uploadForm.addEventListener("submit", async (e) => {
     `Email: ${email}`,
     `Country: ${country} (${info.salary})`,
     `Job Category: ${jobCategory}`,
-    `Fees: Embassy Fee ${info.embassyFee} (with docs) | Selection Fee ${info.selectionFee} (after selection)`,
+    `Fees: Embassy Fee ${info.embassyFee} (with docs) + Selection Fee ${info.selectionFee} (after selection) = Total $950`,
     ``,
     `*Attached Documents (${attachedFiles.length}):*`,
     numberedDocs,

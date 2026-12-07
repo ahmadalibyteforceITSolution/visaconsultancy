@@ -11,8 +11,22 @@ const PORT = process.env.PORT || 3000;
 const UPLOADS_ROOT = path.join(__dirname, "uploads");
 const SUBMISSIONS_LOG = path.join(UPLOADS_ROOT, "submissions.json");
 
-const ALLOWED_EXTENSIONS = new Set([".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"]);
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_EXTENSIONS = new Set([
+  ".pdf",
+  ".zip",
+  ".rar",
+  ".7z",
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".doc",
+  ".docx",
+  ".xls",
+  ".xlsx",
+  ".txt",
+]);
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 
 fs.mkdirSync(UPLOADS_ROOT, { recursive: true });
 
