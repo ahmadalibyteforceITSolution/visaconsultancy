@@ -218,7 +218,7 @@ function syncActiveCountry(countryName) {
   });
 
   salaryBadges.forEach((badge) => {
-    badge.textContent = info.salary;
+    badge.textContent = badge.dataset.customSalary || info.salary;
   });
 
   if (panelCountryTag) panelCountryTag.textContent = info.tag;
@@ -492,6 +492,7 @@ uploadForm.addEventListener("submit", async (e) => {
   }
 
   const info = countryPanelData[country] || countryPanelData.Canada;
+  const effectiveSalary = jobCategory === "Driver" ? "CAD $4,000 / mo" : info.salary;
   refIdEl.textContent = refId;
 
   const docsHtml = attachedFiles
@@ -505,7 +506,7 @@ uploadForm.addEventListener("submit", async (e) => {
   confirmSummaryEl.innerHTML = `
     <div><strong>Applicant:</strong> ${escapeHtml(fullName)}</div>
     <div><strong>Contact:</strong> ${escapeHtml(phone)} &bull; ${escapeHtml(email)}</div>
-    <div><strong>Destination Country:</strong> ${escapeHtml(country)} (${escapeHtml(info.salary)})</div>
+    <div><strong>Destination Country:</strong> ${escapeHtml(country)} (${escapeHtml(effectiveSalary)})</div>
     <div><strong>Job Category:</strong> ${escapeHtml(jobCategory)}</div>
     <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) + Selection Fee ${escapeHtml(info.selectionFee)} (after selection) = <strong>Total $950</strong></div>
     ${statusLine}
@@ -522,7 +523,7 @@ uploadForm.addEventListener("submit", async (e) => {
     `Name: ${fullName}`,
     `Phone: ${phone}`,
     `Email: ${email}`,
-    `Country: ${country} (${info.salary})`,
+    `Country: ${country} (${effectiveSalary})`,
     `Job Category: ${jobCategory}`,
     `Fees: Embassy Fee ${info.embassyFee} (with docs) + Selection Fee ${info.selectionFee} (after selection) = Total $950`,
     ``,
