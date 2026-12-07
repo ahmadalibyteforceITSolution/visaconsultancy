@@ -218,7 +218,7 @@ function syncActiveCountry(countryName) {
   });
 
   salaryBadges.forEach((badge) => {
-    badge.textContent = info.salary;
+    badge.textContent = badge.dataset.customSalary || info.salary;
   });
 
   if (panelCountryTag) panelCountryTag.textContent = info.tag;
