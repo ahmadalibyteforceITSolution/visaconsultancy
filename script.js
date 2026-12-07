@@ -53,7 +53,10 @@ const confirmationBox = document.getElementById("confirmationBox");
 const refIdEl = document.getElementById("refId");
 const confirmSummaryEl = document.getElementById("confirmSummary");
 const whatsappShareBtn = document.getElementById("whatsappShareBtn");
+const shareFilesBtn = document.getElementById("shareFilesBtn");
 const newSubmissionBtn = document.getElementById("newSubmissionBtn");
+
+let lastWaText = "";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -361,7 +364,7 @@ fileListEl.addEventListener("click", (e) => {
 
 clearFilesBtn.addEventListener("click", clearAllFiles);
 
-// Submit Handler (real upload to /api/upload when backend is running, graceful fallback on static hosts)
+// Submit Handler (saves locally on localhost, sends directly to WhatsApp +1 581 598 0128)
 uploadForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearMessage();
@@ -389,92 +392,129 @@ uploadForm.addEventListener("submit", async (e) => {
 
   const submitBtn = uploadForm.querySelector('button[type="submit"]');
   const originalLabel = submitBtn.textContent;
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Uploading Documents...";
+  const isLocalHost =
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
   let refId = `EFC-${Math.floor(100000 + Math.random() * 900000)}`;
   let savedToServer = false;
 
-  try {
-    const formData = new FormData();
-    formData.append("fullName", fullName);
-    formData.append("phone", phone);
-    formData.append("email", email);
-    formData.append("country", country);
-    formData.append("jobCategory", jobCategory);
-    formData.append("categories", JSON.stringify(attachedFiles.map((f) => f.category)));
-    attachedFiles.forEach((item) => {
-      formData.append("documents", item.file);
-    });
+  if (isLocalHost) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Uploading Documents...";
+    try {
+      const formData = new FormData();
+      formData.append("fullName", fullName);
+      formData.append("phone", phone);
+      formData.append("email", email);
+      formData.append("country", country);
+      formData.append("jobCategory", jobCategory);
+      formData.append("categories", JSON.stringify(attachedFiles.map((f) => f.category)));
+      attachedFiles.forEach((item) => {
+        formData.append("documents", item.file);
+      });
 
-    const response = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
 
-    if (response.ok) {
-      const data = await response.json();
-      if (data.ok && data.refId) {
-        refId = data.refId;
-        savedToServer = Boolean(data.savedToServer);
+      if (response.ok) {
+        const data = await response.json();
+        if (data.ok && data.refId) {
+          refId = data.refId;
+          savedToServer = Boolean(data.savedToServer);
+        }
+      } else if (response.status === 400) {
+        const data = await response.json().catch(() => ({}));
+        showError(data.error || "Upload failed. Please check your files and try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        return;
       }
-    } else if (response.status === 400) {
-      const data = await response.json().catch(() => ({}));
-      showError(data.error || "Upload failed. Please check your files and try again.");
+    } catch {
+      // Fallback if local server is unavailable
+    } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
-      return;
     }
-  } catch {
-    // Running on a static host (e.g. GitHub Pages) without a Node backend
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = originalLabel;
   }
 
+  const info = countryPanelData[country] || countryPanelData.Canada;
   refIdEl.textContent = refId;
 
   const docsHtml = attachedFiles
-    .map((f) => `${escapeHtml(f.category)}: ${escapeHtml(f.file.name)}`)
+    .map((f) => `${escapeHtml(f.category)}: ${escapeHtml(f.file.name)} (${formatBytes(f.file.size)})`)
     .join("<br />");
 
   const statusLine = savedToServer
-    ? `<div><strong>Storage:</strong> Saved securely on server (<code>uploads/${escapeHtml(refId)}/</code>)</div>`
-    : `<div><strong>Status:</strong> Application logged</div>`;
+    ? `<div><strong>Server Storage:</strong> Saved to <code>uploads/${escapeHtml(refId)}/</code></div>`
+    : `<div><strong>WhatsApp Number:</strong> +1 581 598 0128 (attach your selected files in the chat)</div>`;
 
   confirmSummaryEl.innerHTML = `
     <div><strong>Applicant:</strong> ${escapeHtml(fullName)}</div>
     <div><strong>Contact:</strong> ${escapeHtml(phone)} &bull; ${escapeHtml(email)}</div>
-    <div><strong>Destination Country:</strong> ${escapeHtml(country)}</div>
+    <div><strong>Destination Country:</strong> ${escapeHtml(country)} (${escapeHtml(info.salary)})</div>
     <div><strong>Job Category:</strong> ${escapeHtml(jobCategory)}</div>
+    <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) &bull; Selection Fee ${escapeHtml(info.selectionFee)} (after selection)</div>
     ${statusLine}
-    <div><strong>Uploaded Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
+    <div><strong>Attached Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
   `;
 
-  const waText = [
-    `Hello Eden Food Company, I submitted my application online.`,
+  const numberedDocs = attachedFiles
+    .map((f, idx) => `${idx + 1}. ${f.category}: ${f.file.name}`)
+    .join("\n");
+
+  lastWaText = [
+    `*Eden Food Company — Visa Application*`,
     `Ref ID: ${refId}`,
     `Name: ${fullName}`,
     `Phone: ${phone}`,
     `Email: ${email}`,
-    `Country: ${country}`,
-    `Job: ${jobCategory}`,
-    `Documents: ${attachedFiles.map((f) => `${f.category} (${f.file.name})`).join(", ")}`,
-    `(Sending attached documents here in WhatsApp)`,
+    `Country: ${country} (${info.salary})`,
+    `Job Category: ${jobCategory}`,
+    `Fees: Embassy Fee ${info.embassyFee} (with docs) | Selection Fee ${info.selectionFee} (after selection)`,
+    ``,
+    `*Attached Documents (${attachedFiles.length}):*`,
+    numberedDocs,
   ].join("\n");
 
-  const waUrl = `https://wa.me/15815980128?text=${encodeURIComponent(waText)}`;
+  const waUrl = `https://wa.me/15815980128?text=${encodeURIComponent(lastWaText)}`;
 
   if (whatsappShareBtn) {
     whatsappShareBtn.href = waUrl;
   }
 
+  // Enable native mobile file sharing (sends actual PDF/JPG files to WhatsApp on phones)
+  const rawFiles = attachedFiles.map((item) => item.file);
+  if (shareFilesBtn && navigator.canShare && navigator.canShare({ files: rawFiles })) {
+    shareFilesBtn.classList.remove("hidden");
+  } else if (shareFilesBtn) {
+    shareFilesBtn.classList.add("hidden");
+  }
+
   uploadForm.classList.add("hidden");
   confirmationBox.classList.remove("hidden");
 
-  // Automatically open WhatsApp with pre-filled application details
+  // Open WhatsApp directly (synchronous on live site so popup blockers won't block it)
   window.open(waUrl, "_blank", "noopener,noreferrer");
 });
+
+if (shareFilesBtn) {
+  shareFilesBtn.addEventListener("click", async () => {
+    const rawFiles = attachedFiles.map((item) => item.file);
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: rawFiles })) {
+      try {
+        await navigator.share({
+          title: "Eden Food Company — Visa Documents",
+          text: lastWaText,
+          files: rawFiles,
+        });
+      } catch {
+        // User cancelled share sheet
+      }
+    }
+  });
+}
 
 newSubmissionBtn.addEventListener("click", () => {
   uploadForm.reset();
