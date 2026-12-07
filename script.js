@@ -176,7 +176,7 @@ function syncActiveCountry(countryName) {
   if (panelEmbassyFee) panelEmbassyFee.textContent = info.embassyFee;
   if (panelSelectionFee) panelSelectionFee.textContent = info.selectionFee;
   if (formCountryBanner) {
-    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee (With Docs): <strong>${info.embassyFee}</strong> &bull; Selection Fee (Embassy Filing): <strong>${info.selectionFee}</strong>`;
+    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee (With Docs): <strong>${info.embassyFee}</strong> &bull; Selection Fee (After Selection): <strong>${info.selectionFee}</strong>`;
   }
   countrySelect.value = countryName;
 }
