@@ -103,21 +103,21 @@ const countryPanelData = {
     heading: "Canada Employment & Visa Processing",
     desc: "Employer-supported Canadian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
     salary: "CAD $3,000 / mo",
-    commission: "$950",
+    commission: "CAD $950",
   },
   Italy: {
     tag: "ITALY WORK VISA",
     heading: "Italy Employment & Visa Processing",
     desc: "Structured Italian seasonal & skilled work visa filing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "CAD $3,000 eq. / mo",
-    commission: "$950",
+    salary: "EUR €2,500 / mo",
+    commission: "EUR €950",
   },
   "Saudi Arabia": {
     tag: "SAUDI ARABIA WORK VISA",
     heading: "Saudi Arabia Employment & Visa Processing",
     desc: "Fast-track Gulf work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "CAD $3,000 eq. / mo",
-    commission: "$950",
+    salary: "SAR 3,000 / mo",
+    commission: "SAR 950",
   },
 };
 
@@ -125,11 +125,13 @@ let activeCountry = "Canada";
 
 const countryTabs = document.querySelectorAll("[data-country-tab]");
 const formCountryTabs = document.querySelectorAll("[data-form-country]");
+const salaryBadges = document.querySelectorAll(".salary-badge");
 const panelCountryTag = document.getElementById("panelCountryTag");
 const panelCountryHeading = document.getElementById("panelCountryHeading");
 const panelCountryDesc = document.getElementById("panelCountryDesc");
 const panelSalary = document.getElementById("panelSalary");
 const panelCommission = document.getElementById("panelCommission");
+const stepCommissionTitle = document.getElementById("stepCommissionTitle");
 const formCountryBanner = document.getElementById("formCountryBanner");
 
 function syncActiveCountry(countryName) {
@@ -149,11 +151,16 @@ function syncActiveCountry(countryName) {
     btn.setAttribute("aria-selected", String(isActive));
   });
 
+  salaryBadges.forEach((badge) => {
+    badge.textContent = info.salary;
+  });
+
   if (panelCountryTag) panelCountryTag.textContent = info.tag;
   if (panelCountryHeading) panelCountryHeading.textContent = info.heading;
   if (panelCountryDesc) panelCountryDesc.textContent = info.desc;
   if (panelSalary) panelSalary.textContent = info.salary;
   if (panelCommission) panelCommission.textContent = info.commission;
+  if (stepCommissionTitle) stepCommissionTitle.textContent = `Visa Processing (${info.commission})`;
   if (formCountryBanner) {
     formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Commission / Processing: <strong>${info.commission}</strong>`;
   }
