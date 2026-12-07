@@ -217,9 +217,77 @@
       <section id="jobs" class="section">
         <div class="container">
           <div class="section-header">
-            <span class="section-pill">Open Positions &bull; CAD $3,000 / Month</span>
-            <h2>Available Job Categories</h2>
-            <p>Monthly Salary: <strong>CAD $3,000</strong> (Canadian Dollars) &mdash; Select your trade below to apply online.</p>
+            <span class="section-pill">Open Positions &bull; Salary CAD $3,000 / Month &bull; Commission $950</span>
+            <h2>Select Country &amp; Job Category</h2>
+            <p>Choose <strong>Canada</strong>, <strong>Italy</strong>, or <strong>Saudi Arabia</strong> below to view processing details and apply.</p>
+          </div>
+
+          <!-- Separate Country Tabs (Canada, Italy, Saudi Arabia) -->
+          <div class="country-tabs-bar" role="tablist" aria-label="Country Tabs">
+            <button type="button" class="country-tab active" data-country-tab="Canada" role="tab" aria-selected="true">
+              <svg class="flag-ic" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><rect width="6" height="16" rx="2" fill="#D80621"/><rect x="18" width="6" height="16" rx="2" fill="#D80621"/><path d="M12 4.2l1.1 2.4 2.2-.5-1.2 2.1 1.6 1.2-2.6.3-.5 2.1h-1.2l-.5-2.1-2.6-.3 1.6-1.2-1.2-2.1 2.2.5z" fill="#D80621"/></svg>
+              <span>Canada</span>
+            </button>
+            <button type="button" class="country-tab" data-country-tab="Italy" role="tab" aria-selected="false">
+              <svg class="flag-ic" viewBox="0 0 24 16"><rect width="8" height="16" rx="2" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" rx="2" fill="#CE2B37"/></svg>
+              <span>Italy</span>
+            </button>
+            <button type="button" class="country-tab" data-country-tab="Saudi Arabia" role="tab" aria-selected="false">
+              <svg class="flag-ic" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#006C35"/><rect x="5" y="6" width="14" height="2" rx="1" fill="#fff"/><rect x="7" y="10" width="10" height="1.4" rx="0.7" fill="#fff"/></svg>
+              <span>Saudi Arabia</span>
+            </button>
+          </div>
+
+          <!-- Active Country Processing & Commission Panel -->
+          <div class="country-detail-panel">
+            <div class="country-summary-row">
+              <div>
+                <span class="detail-eyebrow" id="panelCountryTag">CANADA WORK VISA</span>
+                <h3 id="panelCountryHeading">Canada Employment &amp; Visa Processing</h3>
+                <p id="panelCountryDesc">Direct employer-supported work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator &amp; Agriculture.</p>
+              </div>
+              <div class="fee-pills">
+                <div class="fee-box">
+                  <small>Monthly Salary</small>
+                  <strong id="panelSalary">CAD $3,000 / mo</strong>
+                </div>
+                <div class="fee-box gold">
+                  <small>Commission / Processing</small>
+                  <strong id="panelCommission">$950</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-steps">
+              <div class="process-step">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Submit Documents</strong>
+                  <small>Upload passport, ID &amp; photo online</small>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Profile Verification</strong>
+                  <small>Job &amp; eligibility check</small>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Visa Processing ($950)</strong>
+                  <small>Commission &amp; embassy filing</small>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-num">4</span>
+                <div>
+                  <strong>Approval &amp; Ticket</strong>
+                  <small>Visa stamping &amp; free air ticket</small>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="jobs-grid">
@@ -368,6 +436,28 @@
           </div>
 
           <form id="uploadForm" class="card upload-card" novalidate>
+            <!-- Separate Country Selection Tabs inside Upload Form -->
+            <div class="form-country-tabs-wrap">
+              <label class="tabs-label">Select Destination Country Tab <span class="req">*</span></label>
+              <div class="form-country-tabs" role="tablist" aria-label="Application Destination Country">
+                <button type="button" class="form-country-tab active" data-form-country="Canada" role="tab" aria-selected="true">
+                  <svg class="flag-ic" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#fff"/><rect width="6" height="16" rx="2" fill="#D80621"/><rect x="18" width="6" height="16" rx="2" fill="#D80621"/><path d="M12 4.2l1.1 2.4 2.2-.5-1.2 2.1 1.6 1.2-2.6.3-.5 2.1h-1.2l-.5-2.1-2.6-.3 1.6-1.2-1.2-2.1 2.2.5z" fill="#D80621"/></svg>
+                  <span>Canada</span>
+                </button>
+                <button type="button" class="form-country-tab" data-form-country="Italy" role="tab" aria-selected="false">
+                  <svg class="flag-ic" viewBox="0 0 24 16"><rect width="8" height="16" rx="2" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" rx="2" fill="#CE2B37"/></svg>
+                  <span>Italy</span>
+                </button>
+                <button type="button" class="form-country-tab" data-form-country="Saudi Arabia" role="tab" aria-selected="false">
+                  <svg class="flag-ic" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#006C35"/><rect x="5" y="6" width="14" height="2" rx="1" fill="#fff"/><rect x="7" y="10" width="10" height="1.4" rx="0.7" fill="#fff"/></svg>
+                  <span>Saudi Arabia</span>
+                </button>
+              </div>
+              <div class="form-country-banner" id="formCountryBanner">
+                Applying for <strong>Canada</strong> &bull; Salary: <strong>CAD $3,000 / mo</strong> &bull; Commission / Processing: <strong>$950</strong>
+              </div>
+            </div>
+
             <div class="form-grid">
               <div class="field">
                 <label for="fullName">Full Name <span class="req">*</span></label>
@@ -385,12 +475,11 @@
               </div>
 
               <div class="field">
-                <label for="country">Destination Country <span class="req">*</span></label>
+                <label for="country">Selected Country <span class="req">*</span></label>
                 <select id="country" name="country" required>
-                  <option value="">Choose destination country</option>
-                  <option value="Saudi Arabia">Saudi Arabia</option>
-                  <option value="Canada">Canada</option>
+                  <option value="Canada" selected>Canada</option>
                   <option value="Italy">Italy</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
                 </select>
               </div>
 

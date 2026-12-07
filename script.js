@@ -97,13 +97,89 @@ tabButtons.forEach((btn) => {
   });
 });
 
+const countryPanelData = {
+  Canada: {
+    tag: "CANADA WORK VISA",
+    heading: "Canada Employment & Visa Processing",
+    desc: "Employer-supported Canadian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    salary: "CAD $3,000 / mo",
+    commission: "$950",
+  },
+  Italy: {
+    tag: "ITALY WORK VISA",
+    heading: "Italy Employment & Visa Processing",
+    desc: "Structured Italian seasonal & skilled work visa filing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    salary: "CAD $3,000 eq. / mo",
+    commission: "$950",
+  },
+  "Saudi Arabia": {
+    tag: "SAUDI ARABIA WORK VISA",
+    heading: "Saudi Arabia Employment & Visa Processing",
+    desc: "Fast-track Gulf work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    salary: "CAD $3,000 eq. / mo",
+    commission: "$950",
+  },
+};
+
+let activeCountry = "Canada";
+
+const countryTabs = document.querySelectorAll("[data-country-tab]");
+const formCountryTabs = document.querySelectorAll("[data-form-country]");
+const panelCountryTag = document.getElementById("panelCountryTag");
+const panelCountryHeading = document.getElementById("panelCountryHeading");
+const panelCountryDesc = document.getElementById("panelCountryDesc");
+const panelSalary = document.getElementById("panelSalary");
+const panelCommission = document.getElementById("panelCommission");
+const formCountryBanner = document.getElementById("formCountryBanner");
+
+function syncActiveCountry(countryName) {
+  const info = countryPanelData[countryName];
+  if (!info) return;
+  activeCountry = countryName;
+
+  countryTabs.forEach((btn) => {
+    const isActive = btn.dataset.countryTab === countryName;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+
+  formCountryTabs.forEach((btn) => {
+    const isActive = btn.dataset.formCountry === countryName;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+
+  if (panelCountryTag) panelCountryTag.textContent = info.tag;
+  if (panelCountryHeading) panelCountryHeading.textContent = info.heading;
+  if (panelCountryDesc) panelCountryDesc.textContent = info.desc;
+  if (panelSalary) panelSalary.textContent = info.salary;
+  if (panelCommission) panelCommission.textContent = info.commission;
+  if (formCountryBanner) {
+    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Commission / Processing: <strong>${info.commission}</strong>`;
+  }
+  countrySelect.value = countryName;
+}
+
+countryTabs.forEach((btn) => {
+  btn.addEventListener("click", () => syncActiveCountry(btn.dataset.countryTab));
+});
+
+formCountryTabs.forEach((btn) => {
+  btn.addEventListener("click", () => syncActiveCountry(btn.dataset.formCountry));
+});
+
+countrySelect.addEventListener("change", () => {
+  if (countrySelect.value) syncActiveCountry(countrySelect.value);
+});
+
 showcaseUploadBtn.addEventListener("click", () => {
-  countrySelect.value = showcaseData[activeShowcaseKey].countryValue;
+  syncActiveCountry(showcaseData[activeShowcaseKey].countryValue);
   document.getElementById("upload").scrollIntoView({ behavior: "smooth" });
 });
 
 document.querySelectorAll("[data-select-job]").forEach((btn) => {
   btn.addEventListener("click", () => {
+    syncActiveCountry(activeCountry);
     jobCategorySelect.value = btn.dataset.selectJob;
     document.getElementById("upload").scrollIntoView({ behavior: "smooth" });
   });
