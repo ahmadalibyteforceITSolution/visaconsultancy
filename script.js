@@ -52,6 +52,7 @@ const formMessage = document.getElementById("formMessage");
 const confirmationBox = document.getElementById("confirmationBox");
 const refIdEl = document.getElementById("refId");
 const confirmSummaryEl = document.getElementById("confirmSummary");
+const whatsappShareBtn = document.getElementById("whatsappShareBtn");
 const newSubmissionBtn = document.getElementById("newSubmissionBtn");
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -449,6 +450,18 @@ uploadForm.addEventListener("submit", async (e) => {
     ${statusLine}
     <div><strong>Uploaded Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
   `;
+
+  if (whatsappShareBtn) {
+    const waText = [
+      `Hello Eden Food Company, I submitted my application online.`,
+      `Ref ID: ${refId}`,
+      `Name: ${fullName}`,
+      `Country: ${country}`,
+      `Job: ${jobCategory}`,
+      `Documents: ${attachedFiles.map((f) => `${f.category} (${f.file.name})`).join(", ")}`,
+    ].join("\n");
+    whatsappShareBtn.href = `https://wa.me/15815980128?text=${encodeURIComponent(waText)}`;
+  }
 
   uploadForm.classList.add("hidden");
   confirmationBox.classList.remove("hidden");
