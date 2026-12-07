@@ -109,14 +109,14 @@ const countryPanelData = {
     tag: "ITALY WORK VISA",
     heading: "Italy Employment & Visa Processing",
     desc: "Structured Italian seasonal & skilled work visa filing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "EUR €2,500 / mo",
+    salary: "EUR €3,000 / mo",
     commission: "EUR €950",
   },
   "Saudi Arabia": {
     tag: "SAUDI ARABIA WORK VISA",
     heading: "Saudi Arabia Employment & Visa Processing",
     desc: "Fast-track Gulf work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "SAR 3,000 / mo",
+    salary: "SAR 2,500 / mo",
     commission: "SAR 950",
   },
 };
