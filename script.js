@@ -451,20 +451,29 @@ uploadForm.addEventListener("submit", async (e) => {
     <div><strong>Uploaded Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
   `;
 
+  const waText = [
+    `Hello Eden Food Company, I submitted my application online.`,
+    `Ref ID: ${refId}`,
+    `Name: ${fullName}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    `Country: ${country}`,
+    `Job: ${jobCategory}`,
+    `Documents: ${attachedFiles.map((f) => `${f.category} (${f.file.name})`).join(", ")}`,
+    `(Sending attached documents here in WhatsApp)`,
+  ].join("\n");
+
+  const waUrl = `https://wa.me/15815980128?text=${encodeURIComponent(waText)}`;
+
   if (whatsappShareBtn) {
-    const waText = [
-      `Hello Eden Food Company, I submitted my application online.`,
-      `Ref ID: ${refId}`,
-      `Name: ${fullName}`,
-      `Country: ${country}`,
-      `Job: ${jobCategory}`,
-      `Documents: ${attachedFiles.map((f) => `${f.category} (${f.file.name})`).join(", ")}`,
-    ].join("\n");
-    whatsappShareBtn.href = `https://wa.me/15815980128?text=${encodeURIComponent(waText)}`;
+    whatsappShareBtn.href = waUrl;
   }
 
   uploadForm.classList.add("hidden");
   confirmationBox.classList.remove("hidden");
+
+  // Automatically open WhatsApp with pre-filled application details
+  window.open(waUrl, "_blank", "noopener,noreferrer");
 });
 
 newSubmissionBtn.addEventListener("click", () => {
