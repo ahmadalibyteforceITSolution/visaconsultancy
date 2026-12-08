@@ -261,6 +261,55 @@
         color: var(--green);
         font-weight: 700;
       }
+      .hidden {
+        display: none !important;
+      }
+      .login-wrap {
+        max-width: 420px;
+        margin: 60px auto;
+        padding: 0 20px;
+      }
+      .login-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--gold);
+        border-radius: 18px;
+        padding: 28px 24px;
+        box-shadow: 0 12px 32px rgba(15, 53, 35, 0.08);
+      }
+      .login-card h2 {
+        margin: 0 0 6px;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--green-dark);
+      }
+      .login-card p {
+        margin: 0 0 20px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logout-btn {
+        background: rgba(212, 175, 55, 0.18);
+        color: #fff;
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .logout-btn:hover {
+        background: rgba(212, 175, 55, 0.3);
+      }
     </style>
   </head>
   <body>
@@ -270,11 +319,36 @@
           <h1>WhatsApp Number Manager</h1>
           <p>Edit the live WhatsApp number for both Eden Food Company websites from one page</p>
         </div>
-        <a href="./" class="back-link">&larr; Back to Website</a>
+        <div class="header-actions">
+          <button type="button" id="logoutBtn" class="logout-btn hidden">Logout</button>
+          <a href="./" class="back-link">&larr; Back to Website</a>
+        </div>
       </div>
     </header>
 
-    <main class="container">
+    <!-- Admin Login Gate -->
+    <section id="loginGate" class="login-wrap">
+      <div class="login-card">
+        <h2>Admin Login</h2>
+        <p>Sign in to manage WhatsApp numbers for both websites.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input type="text" id="loginUser" placeholder="Enter username" required autofocus />
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px">
+            Sign In
+          </button>
+          <div class="status" id="loginStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <main id="adminApp" class="container hidden">
       <!-- One-Time GitHub Token Card -->
       <section class="card token-card">
         <div class="card-head">
@@ -371,6 +445,59 @@
 
     <script>
       const TOKEN_KEY = "efc_whatsapp_admin_gh_token";
+      const AUTH_KEY = "efc_whatsapp_admin_session";
+      const AUTH_HASH = "25aebb40175d155dab074444f147ab9a9b47f9f2ae4040d3b1740e2b126d284f";
+
+      const loginGate = document.getElementById("loginGate");
+      const adminApp = document.getElementById("adminApp");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginForm = document.getElementById("loginForm");
+      const loginStatus = document.getElementById("loginStatus");
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function unlockAdmin() {
+        loginGate.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        refreshTokenUI();
+        SITES.forEach(loadSiteConfig);
+      }
+
+      function lockAdmin() {
+        sessionStorage.removeItem(AUTH_KEY);
+        adminApp.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        loginGate.classList.remove("hidden");
+        document.getElementById("loginPass").value = "";
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const user = document.getElementById("loginUser").value.trim().toLowerCase();
+        const pass = document.getElementById("loginPass").value;
+        loginStatus.className = "status";
+        try {
+          const digest = await sha256Hex(`${user}:${pass}`);
+          if (digest === AUTH_HASH) {
+            sessionStorage.setItem(AUTH_KEY, AUTH_HASH);
+            unlockAdmin();
+          } else {
+            loginStatus.className = "status show err";
+            loginStatus.textContent = "Invalid username or password.";
+          }
+        } catch {
+          loginStatus.className = "status show err";
+          loginStatus.textContent = "Login requires HTTPS or localhost.";
+        }
+      });
+
+      logoutBtn.addEventListener("click", lockAdmin);
       const SITES = [
         {
           id: "site1",
@@ -597,8 +724,9 @@
         btn.disabled = false;
       });
 
-      refreshTokenUI();
-      SITES.forEach(loadSiteConfig);
+      if (sessionStorage.getItem(AUTH_KEY) === AUTH_HASH) {
+        unlockAdmin();
+      }
     </script>
   </body>
 </html>
