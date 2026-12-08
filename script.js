@@ -1,4 +1,63 @@
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
+
+// Dynamic WhatsApp config (editable via /admin.html -> config.json)
+const siteWhatsApp = {
+  display: "+1 581 598 0128",
+  digits: "15815980128",
+};
+
+function applyWhatsAppConfig(display, digits) {
+  const cleanDigits = String(digits || "").replace(/\D/g, "");
+  if (!cleanDigits) return;
+  const cleanDisplay = String(display || `+${cleanDigits}`).trim();
+  siteWhatsApp.display = cleanDisplay;
+  siteWhatsApp.digits = cleanDigits;
+
+  const waBase = `https://wa.me/${cleanDigits}`;
+
+  const topbarLink = document.querySelector("a.topbar-link");
+  if (topbarLink) {
+    topbarLink.href = waBase;
+    const strong = topbarLink.querySelector("strong");
+    if (strong) strong.textContent = cleanDisplay;
+  }
+
+  const confirmStrong = document.querySelector("#confirmationBox p strong:last-of-type");
+  if (confirmStrong) {
+    confirmStrong.textContent = cleanDisplay;
+  }
+
+  const shareBtn = document.getElementById("whatsappShareBtn");
+  if (shareBtn) {
+    if (!shareBtn.href.includes("?text=")) {
+      shareBtn.href = waBase;
+    }
+    const span = shareBtn.querySelector("span");
+    if (span) span.textContent = `Open WhatsApp (${cleanDisplay})`;
+  }
+
+  const footerLink = document.querySelector("a.footer-contact-link");
+  if (footerLink) {
+    footerLink.href = waBase;
+    footerLink.textContent = `WhatsApp: ${cleanDisplay}`;
+  }
+
+  const floatBtn = document.querySelector("a.wa-float");
+  if (floatBtn) {
+    floatBtn.href = waBase;
+    floatBtn.setAttribute("aria-label", `Chat on WhatsApp ${cleanDisplay}`);
+    floatBtn.setAttribute("title", `Chat on WhatsApp: ${cleanDisplay}`);
+  }
+}
+
+fetch(`./config.json?v=${Date.now()}`, { cache: "no-store" })
+  .then((res) => (res.ok ? res.json() : null))
+  .then((cfg) => {
+    if (cfg && (cfg.whatsappDigits || cfg.whatsappDisplay)) {
+      applyWhatsAppConfig(cfg.whatsappDisplay, cfg.whatsappDigits || cfg.whatsappDisplay);
+    }
+  })
+  .catch(() => {});
 const ALLOWED_EXTENSIONS = [
   "pdf",
   "zip",
@@ -500,7 +559,7 @@ uploadForm.addEventListener("submit", async (e) => {
 
   const statusLine = savedToServer
     ? `<div><strong>Server Storage:</strong> Saved to <code>uploads/${escapeHtml(refId)}/</code></div>`
-    : `<div><strong>WhatsApp Number:</strong> +1 581 598 0128 (attach your selected files in the chat)</div>`;
+    : `<div><strong>WhatsApp Number:</strong> ${escapeHtml(siteWhatsApp.display)} (attach your selected files in the chat)</div>`;
 
   confirmSummaryEl.innerHTML = `
     <div><strong>Applicant:</strong> ${escapeHtml(fullName)}</div>
@@ -530,7 +589,7 @@ uploadForm.addEventListener("submit", async (e) => {
     numberedDocs,
   ].join("\n");
 
-  const waUrl = `https://wa.me/15815980128?text=${encodeURIComponent(lastWaText)}`;
+  const waUrl = `https://wa.me/${siteWhatsApp.digits}?text=${encodeURIComponent(lastWaText)}`;
 
   if (whatsappShareBtn) {
     whatsappShareBtn.href = waUrl;

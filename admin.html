@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>WhatsApp Number Manager — Both Websites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #164a32;
+        --green-dark: #0f3523;
+        --gold: #d4af37;
+        --bg: #f4f7f5;
+        --card: #ffffff;
+        --text: #15251e;
+        --muted: #5a6f64;
+        --border: #dce5e0;
+        --ok-bg: #e7f6ee;
+        --ok-text: #136f41;
+        --err-bg: #fdecec;
+        --err-text: #b42318;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .header {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        color: #fff;
+        padding: 22px 20px;
+        border-bottom: 3px solid var(--gold);
+      }
+      .header-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .header p {
+        margin: 4px 0 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .back-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        transition: background 0.15s;
+      }
+      .back-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .container {
+        max-width: 960px;
+        margin: 28px auto 60px;
+        padding: 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 6px 24px rgba(15, 53, 35, 0.05);
+        margin-bottom: 20px;
+      }
+      .token-card {
+        border-left: 4px solid var(--gold);
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .card-title {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--green-dark);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #edf3ef;
+        color: var(--green);
+      }
+      .badge.ok {
+        background: var(--ok-bg);
+        color: var(--ok-text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--text);
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      input:focus {
+        border-color: var(--green);
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .row input {
+        flex: 1;
+        min-width: 220px;
+      }
+      .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: opacity 0.15s, transform 0.1s;
+      }
+      .btn:active {
+        transform: scale(0.99);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: #16241c;
+      }
+      .btn-outline {
+        background: #fff;
+        color: var(--green);
+        border: 1.5px solid var(--border);
+      }
+      .meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 10px 0 14px;
+        line-height: 1.5;
+      }
+      .meta code {
+        background: #f0f4f2;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        color: var(--green-dark);
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        display: none;
+      }
+      .status.show {
+        display: block;
+      }
+      .status.ok {
+        background: var(--ok-bg);
+        color: var(--ok-text);
+      }
+      .status.err {
+        background: var(--err-bg);
+        color: var(--err-text);
+      }
+      .status.info {
+        background: #eef4ff;
+        color: #1d4ed8;
+      }
+      .actions-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .bulk-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      details {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--green);
+      }
+      details ol {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        line-height: 1.6;
+      }
+      details a {
+        color: var(--green);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div>
+          <h1>WhatsApp Number Manager</h1>
+          <p>Edit the live WhatsApp number for both Eden Food Company websites from one page</p>
+        </div>
+        <a href="./" class="back-link">&larr; Back to Website</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- One-Time GitHub Token Card -->
+      <section class="card token-card">
+        <div class="card-head">
+          <h2 class="card-title">1. GitHub Connection (Saved in Your Browser)</h2>
+          <span id="tokenBadge" class="badge">Not Connected</span>
+        </div>
+        <label for="ghToken">GitHub Personal Access Token</label>
+        <div class="row">
+          <input
+            type="password"
+            id="ghToken"
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+            autocomplete="off"
+          />
+          <button type="button" id="saveTokenBtn" class="btn btn-primary">Save Token</button>
+          <button type="button" id="clearTokenBtn" class="btn btn-outline">Clear</button>
+        </div>
+        <details>
+          <summary>How to get your GitHub token (takes 30 seconds, one-time only)</summary>
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://github.com/settings/tokens/new?scopes=repo&description=WhatsApp+Number+Editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub New Token Page</a
+              >
+              (signed into <strong>ahmadalibyteforceITSolution</strong>).
+            </li>
+            <li>Make sure <strong>repo</strong> is checked, choose Expiration (e.g. No expiration), and click <strong>Generate token</strong>.</li>
+            <li>Copy the token starting with <code>ghp_</code>, paste it above, and click <strong>Save Token</strong>.</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- Both Websites Editor -->
+      <div class="grid">
+        <!-- Website 1 -->
+        <section class="card" id="card-site1">
+          <div class="card-head">
+            <h2 class="card-title">Website 1 (visaconsultancy)</h2>
+            <span class="badge" id="badge-site1">Loading...</span>
+          </div>
+          <label for="input-site1">WhatsApp Number (with country code)</label>
+          <input type="text" id="input-site1" placeholder="+1 581 598 0128" />
+          <div class="meta">
+            Repo: <code>ahmadalibyteforceITSolution/visaconsultancy</code><br />
+            WhatsApp Link: <code id="preview-site1">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site1">Save &amp; Publish</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site1">Test Link</a>
+          </div>
+          <div class="status" id="status-site1"></div>
+        </section>
+
+        <!-- Website 2 -->
+        <section class="card" id="card-site2">
+          <div class="card-head">
+            <h2 class="card-title">Website 2 (visa)</h2>
+            <span class="badge" id="badge-site2">Loading...</span>
+          </div>
+          <label for="input-site2">WhatsApp Number (with country code)</label>
+          <input type="text" id="input-site2" placeholder="+1 639 952 6844" />
+          <div class="meta">
+            Repo: <code>ahmadalibyteforceITSolution/visa</code><br />
+            WhatsApp Link: <code id="preview-site2">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site2">Save &amp; Publish</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site2">Test Link</a>
+          </div>
+          <div class="status" id="status-site2"></div>
+        </section>
+      </div>
+
+      <!-- Bulk Actions -->
+      <section class="card">
+        <div class="bulk-bar">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 4px">Update Both Websites Together</h2>
+            <span style="font-size: 0.85rem; color: var(--muted)">
+              Saves both repositories to GitHub &mdash; Vercel auto-deploys live in ~15&ndash;20 seconds.
+            </span>
+          </div>
+          <div class="row">
+            <button type="button" id="reloadBothBtn" class="btn btn-outline">Refresh Live Numbers</button>
+            <button type="button" id="saveBothBtn" class="btn btn-gold">Save &amp; Publish Both</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const TOKEN_KEY = "efc_whatsapp_admin_gh_token";
+      const SITES = [
+        {
+          id: "site1",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "visaconsultancy",
+          siteName: "Eden Food Company (Website 1 - visaconsultancy)",
+          fallbackDisplay: "+1 581 598 0128",
+          sha: null,
+        },
+        {
+          id: "site2",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "visa",
+          siteName: "Eden Food Company (Website 2 - visa)",
+          fallbackDisplay: "+1 639 952 6844",
+          sha: null,
+        },
+      ];
+
+      const ghTokenInput = document.getElementById("ghToken");
+      const tokenBadge = document.getElementById("tokenBadge");
+
+      function getToken() {
+        return (localStorage.getItem(TOKEN_KEY) || "").trim();
+      }
+
+      function refreshTokenUI() {
+        const token = getToken();
+        ghTokenInput.value = token;
+        if (token) {
+          tokenBadge.textContent = "Token Saved";
+          tokenBadge.className = "badge ok";
+        } else {
+          tokenBadge.textContent = "Not Connected";
+          tokenBadge.className = "badge";
+        }
+      }
+
+      function formatDisplayNumber(raw) {
+        const trimmed = String(raw || "").trim();
+        const digits = trimmed.replace(/\D/g, "");
+        if (!digits) return { display: "", digits: "" };
+        // If user typed raw digits like +16399526844 or 16399526844, format nicely for 11-digit NA numbers
+        if (digits.length === 11 && digits.startsWith("1") && !trimmed.includes(" ")) {
+          return {
+            display: `+1 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`,
+            digits,
+          };
+        }
+        return {
+          display: trimmed.startsWith("+") ? trimmed : `+${trimmed}`,
+          digits,
+        };
+      }
+
+      function updatePreview(siteId) {
+        const input = document.getElementById(`input-${siteId}`);
+        const preview = document.getElementById(`preview-${siteId}`);
+        const testLink = document.getElementById(`test-${siteId}`);
+        const { digits } = formatDisplayNumber(input.value);
+        const url = digits ? `https://wa.me/${digits}` : "Enter a valid number";
+        preview.textContent = url;
+        testLink.href = digits ? url : "#";
+      }
+
+      function setStatus(siteId, type, message) {
+        const el = document.getElementById(`status-${siteId}`);
+        el.className = `status show ${type}`;
+        el.textContent = message;
+      }
+
+      function clearStatus(siteId) {
+        const el = document.getElementById(`status-${siteId}`);
+        el.className = "status";
+        el.textContent = "";
+      }
+
+      async function loadSiteConfig(site) {
+        const badge = document.getElementById(`badge-${site.id}`);
+        const input = document.getElementById(`input-${site.id}`);
+        badge.textContent = "Loading...";
+        badge.className = "badge";
+
+        const headers = { Accept: "application/vnd.github+json" };
+        const token = getToken();
+        if (token) headers.Authorization = `Bearer ${token}`;
+
+        try {
+          const url = `https://api.github.com/repos/${site.owner}/${site.repo}/contents/config.json?ref=main&t=${Date.now()}`;
+          const res = await fetch(url, { headers, cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            site.sha = data.sha;
+            const decoded = JSON.parse(atob(data.content.replace(/\n/g, "")));
+            input.value = decoded.whatsappDisplay || site.fallbackDisplay;
+            badge.textContent = "Live";
+            badge.className = "badge ok";
+          } else {
+            input.value = site.fallbackDisplay;
+            badge.textContent = res.status === 404 ? "Default" : `HTTP ${res.status}`;
+          }
+        } catch {
+          input.value = site.fallbackDisplay;
+          badge.textContent = "Offline";
+        }
+        updatePreview(site.id);
+      }
+
+      async function saveSiteConfig(site) {
+        const token = getToken();
+        if (!token) {
+          setStatus(site.id, "err", "Please paste and save your GitHub token in Section 1 first.");
+          return false;
+        }
+
+        const input = document.getElementById(`input-${site.id}`);
+        const btn = document.getElementById(`save-${site.id}`);
+        const { display, digits } = formatDisplayNumber(input.value);
+
+        if (digits.length < 7) {
+          setStatus(site.id, "err", "Please enter a valid WhatsApp number with country code (e.g. +1 639 952 6844).");
+          return false;
+        }
+
+        input.value = display;
+        updatePreview(site.id);
+        btn.disabled = true;
+        setStatus(site.id, "info", "Publishing to GitHub...");
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${site.owner}/${site.repo}/contents/config.json`;
+          const headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          };
+
+          // Always fetch latest SHA before updating
+          const getRes = await fetch(`${apiUrl}?ref=main&t=${Date.now()}`, { headers, cache: "no-store" });
+          let currentSha = site.sha;
+          if (getRes.ok) {
+            const currentData = await getRes.json();
+            currentSha = currentData.sha;
+          }
+
+          const payloadObj = {
+            siteName: site.siteName,
+            whatsappDisplay: display,
+            whatsappDigits: digits,
+          };
+          const jsonText = JSON.stringify(payloadObj, null, 2) + "\n";
+          const contentBase64 = btoa(unescape(encodeURIComponent(jsonText)));
+
+          const body = {
+            message: `Update WhatsApp number to ${display}`,
+            content: contentBase64,
+            branch: "main",
+          };
+          if (currentSha) body.sha = currentSha;
+
+          const putRes = await fetch(apiUrl, {
+            method: "PUT",
+            headers,
+            body: JSON.stringify(body),
+          });
+
+          const result = await putRes.json().catch(() => ({}));
+          if (!putRes.ok) {
+            throw new Error(result.message || `GitHub error ${putRes.status}`);
+          }
+
+          site.sha = result.content?.sha || currentSha;
+          document.getElementById(`badge-${site.id}`).textContent = "Updated";
+          document.getElementById(`badge-${site.id}`).className = "badge ok";
+          setStatus(
+            site.id,
+            "ok",
+            `Saved ${display}! Vercel will auto-deploy live in ~15–20 seconds.`
+          );
+          return true;
+        } catch (err) {
+          setStatus(site.id, "err", `Failed to save: ${err.message}`);
+          return false;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById("saveTokenBtn").addEventListener("click", () => {
+        const val = ghTokenInput.value.trim();
+        if (!val) return;
+        localStorage.setItem(TOKEN_KEY, val);
+        refreshTokenUI();
+        SITES.forEach(loadSiteConfig);
+      });
+
+      document.getElementById("clearTokenBtn").addEventListener("click", () => {
+        localStorage.removeItem(TOKEN_KEY);
+        refreshTokenUI();
+      });
+
+      SITES.forEach((site) => {
+        const input = document.getElementById(`input-${site.id}`);
+        input.addEventListener("input", () => {
+          updatePreview(site.id);
+          clearStatus(site.id);
+        });
+        document.getElementById(`save-${site.id}`).addEventListener("click", () => saveSiteConfig(site));
+      });
+
+      document.getElementById("reloadBothBtn").addEventListener("click", () => {
+        SITES.forEach((s) => {
+          clearStatus(s.id);
+          loadSiteConfig(s);
+        });
+      });
+
+      document.getElementById("saveBothBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("saveBothBtn");
+        btn.disabled = true;
+        for (const site of SITES) {
+          await saveSiteConfig(site);
+        }
+        btn.disabled = false;
+      });
+
+      refreshTokenUI();
+      SITES.forEach(loadSiteConfig);
+    </script>
+  </body>
+</html>
