@@ -1,6 +1,6 @@
 const AUTH_HASH = "25aebb40175d155dab074444f147ab9a9b47f9f2ae4040d3b1740e2b126d284f";
 const OWNER = "ahmadalibyteforceITSolution";
-const ALLOWED_REPOS = new Set(["visaconsultancy", "visa"]);
+const ALLOWED_REPOS = new Set(["visaconsultancy", "visa", "italyvisa"]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

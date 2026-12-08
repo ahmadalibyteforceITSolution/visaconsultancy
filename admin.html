@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>WhatsApp Number Manager — Both Websites</title>
+    <title>WhatsApp Number Manager — All Websites</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -291,7 +291,7 @@
       <div class="header-inner">
         <div>
           <h1>WhatsApp Number Manager</h1>
-          <p>Edit and update the WhatsApp number for both websites</p>
+          <p>Edit and update the WhatsApp number for all 3 websites</p>
         </div>
         <div class="header-actions">
           <button type="button" id="logoutBtn" class="logout-btn hidden">Logout</button>
@@ -304,7 +304,7 @@
     <section id="loginGate" class="login-wrap">
       <div class="login-card">
         <h2>Admin Login</h2>
-        <p>Sign in to edit and update WhatsApp numbers for both websites.</p>
+        <p>Sign in to edit and update WhatsApp numbers for all 3 websites.</p>
         <form id="loginForm" autocomplete="on">
           <div class="field">
             <label for="loginUser">Username</label>
@@ -360,19 +360,37 @@
           </div>
           <div class="status" id="status-site2"></div>
         </section>
+
+        <!-- Website 3 -->
+        <section class="card" id="card-site3">
+          <div class="card-head">
+            <h2 class="card-title">Website 3 (italyvisa)</h2>
+            <span class="badge" id="badge-site3">Loading...</span>
+          </div>
+          <label for="input-site3">WhatsApp Number</label>
+          <input type="text" id="input-site3" placeholder="+39 330 028 6185" />
+          <div class="meta">
+            WhatsApp Link: <code id="preview-site3">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site3">Update Number</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site3">Test Link</a>
+          </div>
+          <div class="status" id="status-site3"></div>
+        </section>
       </div>
 
       <section class="card">
         <div class="bulk-bar">
           <div>
-            <h2 class="card-title" style="margin-bottom: 4px">Update Both Websites</h2>
+            <h2 class="card-title" style="margin-bottom: 4px">Update All 3 Websites</h2>
             <span style="font-size: 0.85rem; color: var(--muted)">
-              Updates go live automatically on both websites in ~15&ndash;20 seconds.
+              Updates go live automatically on all 3 websites in ~15&ndash;20 seconds.
             </span>
           </div>
           <div class="row">
             <button type="button" id="reloadBothBtn" class="btn btn-outline">Refresh</button>
-            <button type="button" id="saveBothBtn" class="btn btn-gold">Update Both</button>
+            <button type="button" id="saveBothBtn" class="btn btn-gold">Update All 3</button>
           </div>
         </div>
       </section>
@@ -396,6 +414,13 @@
           repo: "visa",
           siteName: "Eden Food Company (Website 2 - visa)",
           fallbackDisplay: "+1 639 952 6844",
+        },
+        {
+          id: "site3",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "italyvisa",
+          siteName: "Eden Food Company (Website 3 - italyvisa)",
+          fallbackDisplay: "+39 330 028 6185",
         },
       ];
 
