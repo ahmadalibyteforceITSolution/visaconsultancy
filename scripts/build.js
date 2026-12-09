@@ -14,6 +14,10 @@ for (const file of ["index.html", "style.css", "script.js", "admin.html", "confi
   fs.copyFileSync(path.join(root, file), path.join(dist, file));
 }
 
+if (fs.existsSync(path.join(root, "_headers"))) {
+  fs.copyFileSync(path.join(root, "_headers"), path.join(dist, "_headers"));
+}
+
 fs.cpSync(path.join(root, "images"), path.join(dist, "images"), { recursive: true });
 if (fs.existsSync(path.join(root, "videos"))) {
   fs.cpSync(path.join(root, "videos"), path.join(dist, "videos"), { recursive: true });
